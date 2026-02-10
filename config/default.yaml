@@ -1,0 +1,41 @@
+# Default configuration for the ONNX Runtime Python Inference Pipeline.
+#
+# Usage:
+#   python scripts/run_inference.py --model model.onnx --config config/default.yaml
+
+# Path to the ONNX model file (override via --model CLI flag)
+model_path: ""
+
+# Session options
+session:
+  # Graph optimization level:
+  #   ORT_DISABLE_ALL    - No optimization
+  #   ORT_ENABLE_BASIC   - Basic optimizations (constant folding, redundant node elimination)
+  #   ORT_ENABLE_EXTENDED - Extended optimizations (includes operator fusions)
+  #   ORT_ENABLE_ALL     - All available optimizations
+  graph_optimization_level: "ORT_ENABLE_ALL"
+
+  # Enable profiling to capture per-operator timing data.
+  # The profile file is written when session.end_profiling() is called.
+  enable_profiling: false
+
+  # Number of threads for intra-op parallelism (0 = use default).
+  intra_op_num_threads: 0
+
+  # Number of threads for inter-op parallelism (0 = use default).
+  inter_op_num_threads: 0
+
+  # Execution mode: ORT_SEQUENTIAL or ORT_PARALLEL
+  execution_mode: "ORT_SEQUENTIAL"
+
+  # Log severity: 0=Verbose, 1=Info, 2=Warning, 3=Error, 4=Fatal
+  log_severity_level: 2
+
+# Execution providers in priority order.
+# The runtime tries each provider and falls back to the next if unavailable.
+provider:
+  providers:
+    - "CPUExecutionProvider"
+
+# Specific output names to retrieve (null = all outputs).
+output_names: null
